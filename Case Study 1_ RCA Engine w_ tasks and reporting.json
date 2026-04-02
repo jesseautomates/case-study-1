@@ -1,0 +1,1064 @@
+{
+  "name": "Case Study 1: RCA Engine w/ tasks and reporting",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        1088
+      ],
+      "id": "ec592e79-1f23-40d3-8fa9-631b7be2b632",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1SSP-AZnJFfFIZokSKhrMJRZUFJ6KYQkHqzdCEY64vtY",
+          "mode": "list",
+          "cachedResultName": "Case Study 1 Data - RCA Engine ",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SSP-AZnJFfFIZokSKhrMJRZUFJ6KYQkHqzdCEY64vtY/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Raw Ticket Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SSP-AZnJFfFIZokSKhrMJRZUFJ6KYQkHqzdCEY64vtY/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -560,
+        1088
+      ],
+      "id": "cee2eea6-8fc6-446d-a8ad-797344413c2b",
+      "name": "Pull in Sample Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LVNXkiWCtMmqZPCG",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c5fc7958-70b0-4f15-b1c4-8e29b745835b",
+              "name": "first_touch_elapsed_time",
+              "value": "={{ ((new Date($json.updated_at) - new Date($json.created_at)) / (1000 * 60 * 60)).toFixed(2) }}",
+              "type": "string"
+            },
+            {
+              "id": "9403db86-dd99-455d-8aa3-62e194b154b0",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "a683e939-b2fa-4c23-9275-3dbac0387458",
+              "name": "customer_tier",
+              "value": "={{ $json.customer_tier }}",
+              "type": "string"
+            },
+            {
+              "id": "9073a752-2187-47f2-b1c9-b7159a51f2c9",
+              "name": "company_size",
+              "value": "={{ $json.company_size }}",
+              "type": "string"
+            },
+            {
+              "id": "92e7f3fc-c15c-4f4c-b5d7-8520ec1848dd",
+              "name": "subject",
+              "value": "={{ $json.subject }}",
+              "type": "string"
+            },
+            {
+              "id": "925e7897-9a67-4464-9e0e-80c631af3f4d",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "f88c93f3-fac9-4381-bcfb-5133bc03f5b9",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "e9a59b4b-c033-42db-ac41-ac96144d63a9",
+              "name": "channel",
+              "value": "={{ $json.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "e16522ff-d7c6-4447-b600-af2521b448b2",
+              "name": "assigned_team",
+              "value": "={{ $json.assigned_team }}",
+              "type": "string"
+            },
+            {
+              "id": "b01f0b3d-2db1-4eff-ae91-544043cb011e",
+              "name": "resolution_time_hours",
+              "value": "={{ $json.resolution_time_hours }}",
+              "type": "number"
+            },
+            {
+              "id": "234e168c-b11d-4c38-9c1d-85b97aed7014",
+              "name": "first_response_time_hours",
+              "value": "={{ $json.first_response_time_hours }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -384,
+        1088
+      ],
+      "id": "b745bd63-0df3-4ea4-b2eb-ea82bdab240f",
+      "name": "Modify the Payload"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.route_key }}",
+                    "rightValue": "engineering",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d0159a59-02f5-4ace-8258-57911da5976a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Engineering"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "34fe03a8-57ac-4fec-8c4e-3e90fe095aa1",
+                    "leftValue": "={{ $json.route_key }}",
+                    "rightValue": "monitor",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Monitor"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "10acf371-19b6-4ac6-86b2-ff40aef14f3d",
+                    "leftValue": "={{ $json.route_key }}",
+                    "rightValue": "automation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Automation"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "a8bdb4bd-5569-45af-a3a2-ddcfa52cdff5",
+                    "leftValue": "={{ $json.route_key }}",
+                    "rightValue": "billing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Billing"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "d9783e85-3600-427b-b928-f5b867ebfdde",
+                    "leftValue": "={{ $json.route_key }}",
+                    "rightValue": "knowledge_base",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Knowledge Base"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        1264,
+        1056
+      ],
+      "id": "4a570c71-ddbb-4997-a620-050e0d8dda12",
+      "name": "Route to Team"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de441cb0-f0ef-4c42-a73f-455b0c61b7fc",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "78e23881-10a8-49de-b1ad-b5cafd02ff7e",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "e489de52-d244-4dee-ba92-954ca176017a",
+              "name": "team",
+              "value": "={{ $json.team }}",
+              "type": "string"
+            },
+            {
+              "id": "35659edc-ba1b-4f43-992f-88cd182293a3",
+              "name": "action",
+              "value": "={{ $json.action }}",
+              "type": "string"
+            },
+            {
+              "id": "178b7777-ae58-44cd-a3e1-4ddeb61a2259",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "6bce5645-593c-4018-a6c6-d86b6a389df8",
+              "name": "reason",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1536,
+        800
+      ],
+      "id": "fb1c2349-366d-4340-bcee-4b442a073d28",
+      "name": "Final Payload for Jira"
+    },
+    {
+      "parameters": {
+        "sendTo": "snow.jesse19@gmail.com",
+        "subject": "=Support Watchlist Item \n {{ $json.product_area }} ",
+        "message": "=<div style=\"font-family: Arial, sans-serif; background:#f5f7fb; padding:20px;\">\n  <div style=\"max-width:700px; margin:auto; background:#ffffff; padding:24px; border-radius:12px; border:1px solid #e5e7eb; box-shadow:0 2px 8px rgba(0,0,0,0.06);\">\n    \n    <h2 style=\"margin-top:0; margin-bottom:8px; color:#111827;\">👀 Support Monitoring Alert</h2>\n    <p style=\"margin-top:0; margin-bottom:20px; color:#4b5563; font-size:14px;\">\n      A monitoring-related action was generated from the RCA workflow and should be reviewed by Support.\n    </p>\n\n    <div style=\"background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:16px; margin-bottom:20px;\">\n      <div style=\"margin-bottom:12px;\">\n        <div style=\"font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.04em;\">Product Area</div>\n        <div style=\"font-size:16px; font-weight:bold; color:#111827;\">{{$json.product_area}}</div>\n      </div>\n\n      <div style=\"margin-bottom:12px;\">\n        <div style=\"font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.04em;\">Priority</div>\n        <div style=\"font-size:16px; font-weight:bold; color:#111827;\">{{$json.priority}}</div>\n      </div>\n\n      <div style=\"margin-bottom:12px;\">\n        <div style=\"font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.04em;\">Recommended Action</div>\n        <div style=\"font-size:15px; color:#111827; line-height:1.5;\">{{$json.action}}</div>\n      </div>\n\n      <div>\n        <div style=\"font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.04em;\">Reason</div>\n        <div style=\"font-size:15px; color:#111827; line-height:1.5;\">{{$json.reason}}</div>\n      </div>\n    </div>\n\n    <div style=\"background:#eef6ff; border-left:4px solid #2563eb; padding:14px 16px; border-radius:8px; margin-bottom:20px;\">\n      <div style=\"font-size:13px; color:#1e3a8a; font-weight:bold; margin-bottom:6px;\">Support Summary</div>\n      <div style=\"font-size:14px; color:#1f2937; line-height:1.6;\">\n        {{$json.summary}}\n      </div>\n    </div>\n\n    <p style=\"margin:0; font-size:13px; color:#6b7280;\">\n      This alert was generated automatically from recurring support issue analysis.\n    </p>\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1536,
+        944
+      ],
+      "id": "0dc18162-99df-4227-9e67-acb781ac5b09",
+      "name": "Notify Support",
+      "webhookId": "09a6b5e5-2d10-48e9-a7ac-6b1c6a110cf6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Nn3HWWGahIyP6so3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7cf4268b-833c-431c-a450-bdaa83faf23a",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "0630f2bf-8c06-47bb-a0a4-f359eec5cb9f",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "bb661493-87c8-41b4-b37b-8be559e9f1cc",
+              "name": "team",
+              "value": "={{ $json.team }}",
+              "type": "string"
+            },
+            {
+              "id": "68b83f3a-96f6-4171-a7f6-9e5cd4e596e7",
+              "name": "action",
+              "value": "={{ $json.action }}",
+              "type": "string"
+            },
+            {
+              "id": "c6aa9ca7-f08a-49f2-aa05-2462e8d8a76d",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "b2a24531-26f8-4e4f-8fd7-9aa9c7f090b8",
+              "name": "reason",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1536,
+        1104
+      ],
+      "id": "e5a5e2c8-1bb1-46c5-a60a-dca65a5990ca",
+      "name": "Log Automation Opps"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "64c5a1d2-db1a-459b-bd74-14888ee35d10",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "732f5c0f-7b4b-4a6d-966f-e3435ced2a1a",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "dde37a83-4865-47b0-92a5-259e1090db32",
+              "name": "team",
+              "value": "={{ $json.team }}",
+              "type": "string"
+            },
+            {
+              "id": "77b9b1d3-9dbb-447e-998f-14398b7c841a",
+              "name": "action",
+              "value": "={{ $json.action }}",
+              "type": "string"
+            },
+            {
+              "id": "dc8085a0-fa44-4e9c-ba8b-85211851fb51",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "50aa6f14-a5c9-40a7-a046-083c1f95913a",
+              "name": "reason",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1536,
+        1248
+      ],
+      "id": "e0da562d-d230-4b67-a540-4b5fe3a5015e",
+      "name": "Finance Team Payload"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d5b0ac2e-5b11-4c91-92d0-f24fbc163254",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "6ab9d0e1-0c6b-4f6c-8740-2b75bc784734",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "92b8a212-2639-4862-ab63-7578a4d5451a",
+              "name": "team",
+              "value": "={{ $json.team }}",
+              "type": "string"
+            },
+            {
+              "id": "fe4faa63-c297-4e7b-8bc3-b082bc288d7f",
+              "name": "action",
+              "value": "={{ $json.action }}",
+              "type": "string"
+            },
+            {
+              "id": "7d647bb1-6481-40ea-8579-21a6f79794cf",
+              "name": "priority",
+              "value": "={{ $json.priority }}",
+              "type": "string"
+            },
+            {
+              "id": "beb90510-a7d1-4821-bf3d-5d2bda3e9e7e",
+              "name": "reason",
+              "value": "={{ $json.reason }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1536,
+        1424
+      ],
+      "id": "351ab94f-80db-4d25-bd8c-daa6ea365731",
+      "name": "Create KB Task"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  try {\n    const rawText =\n      item.json?.text ??\n      item.json?.content?.[0]?.text ??\n      item.json?.output?.[0]?.content?.[0]?.text;\n\n    if (!rawText) {\n      throw new Error('No parseable text field found');\n    }\n\n    const cleaned = String(rawText)\n      .replace(/^```json\\s*/i, '')\n      .replace(/^```\\s*/i, '')\n      .replace(/\\s*```$/i, '')\n      .trim();\n\n    const parsed = JSON.parse(cleaned);\n\n    return {\n      json: parsed\n    };\n  } catch (err) {\n    return {\n      json: {\n        error: 'Failed to parse response',\n        message: err.message,\n        available_keys: Object.keys(item.json || {}),\n        raw_preview: JSON.stringify(item.json).slice(0, 1200)\n      }\n    };\n  }\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        864
+      ],
+      "id": "154e31ed-6f63-4c04-8f4d-f1ad82b5062a",
+      "name": "Parse Response"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "274dac50-ce98-4b8a-9d52-cfd9bfccc565",
+              "name": "executive_summary",
+              "value": "={{ $json.executive_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "9f6ff486-fca8-431d-beee-10b725106fee",
+              "name": "top_themes",
+              "value": "={{ $json.top_themes }}",
+              "type": "array"
+            },
+            {
+              "id": "ea45843a-1ea4-49b1-9263-493d1bafc52e",
+              "name": "priority_actions",
+              "value": "={{ $json.priority_actions }}",
+              "type": "array"
+            },
+            {
+              "id": "02e2e3d2-bed5-4aad-9e83-465a9d1ecfcf",
+              "name": "leadership_notes",
+              "value": "={{ $json.leadership_notes }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        816,
+        864
+      ],
+      "id": "b1cb59d3-f3d4-4656-8b09-56f50e2bc12f",
+      "name": "Normalize data"
+    },
+    {
+      "parameters": {
+        "sendTo": "snow.jesse19@gmail.com",
+        "subject": "Weekly Support Intelligence Report: Key Themes & Actions",
+        "message": "=<div style=\"font-family: Arial, sans-serif; background:#f5f7fb; padding:20px;\">\n  <div style=\"max-width:760px; margin:auto; background:#ffffff; padding:28px; border-radius:12px; border:1px solid #e5e7eb; box-shadow:0 2px 8px rgba(0,0,0,0.06);\">\n\n    <h2 style=\"margin-top:0; margin-bottom:8px; color:#111827;\">📊 Weekly Support Leadership Summary</h2>\n    <p style=\"margin-top:0; margin-bottom:24px; color:#6b7280; font-size:14px;\">\n      Automated summary of recurring support themes, recommended actions, and leadership takeaways.\n    </p>\n\n    <div style=\"display:flex; gap:12px; flex-wrap:wrap; margin-bottom:24px;\">\n      <div style=\"flex:1; min-width:150px; background:#eff6ff; border:1px solid #dbeafe; border-radius:10px; padding:16px; text-align:center;\">\n        <div style=\"font-size:22px; font-weight:bold; color:#1d4ed8;\">\n          {{$json.top_themes ? $json.top_themes.length : 0}}\n        </div>\n        <div style=\"font-size:12px; color:#6b7280;\">🔎 Top Themes</div>\n      </div>\n\n      <div style=\"flex:1; min-width:150px; background:#ecfdf5; border:1px solid #d1fae5; border-radius:10px; padding:16px; text-align:center;\">\n        <div style=\"font-size:22px; font-weight:bold; color:#047857;\">\n          {{$json.priority_actions ? $json.priority_actions.length : 0}}\n        </div>\n        <div style=\"font-size:12px; color:#6b7280;\">✅ Priority Actions</div>\n      </div>\n\n      <div style=\"flex:1; min-width:150px; background:#fff7ed; border:1px solid #fed7aa; border-radius:10px; padding:16px; text-align:center;\">\n        <div style=\"font-size:22px; font-weight:bold; color:#c2410c;\">\n          {{ $json.leadership_notes ? $json.leadership_notes.filter(note => note && note.trim() !== '').length : 0 }}\n        </div>\n        <div style=\"font-size:12px; color:#6b7280;\">📝 Leadership Notes</div>\n      </div>\n    </div>\n\n    <div style=\"background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:18px; margin-bottom:24px;\">\n      <div style=\"font-size:12px; color:#6b7280; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;\">\n        Executive Summary\n      </div>\n      <div style=\"font-size:15px; color:#111827; line-height:1.7;\">\n        {{$json.executive_summary}}\n      </div>\n    </div>\n\n    <h3 style=\"margin:0 0 12px 0; color:#111827; font-size:18px;\">🔎 Top Themes</h3>\n\n    <div style=\"margin-bottom:24px;\">\n      {{\n        ($json.top_themes || [])\n          .map(theme => `\n            <div style=\"border:1px solid #e5e7eb; border-radius:10px; padding:16px; margin-bottom:12px; background:#ffffff;\">\n              <div style=\"font-size:15px; font-weight:bold; color:#111827; margin-bottom:6px;\">\n                ${theme.theme}\n              </div>\n              <div style=\"font-size:13px; color:#2563eb; font-weight:bold; margin-bottom:8px;\">\n                Priority: ${theme.priority}\n              </div>\n              <div style=\"font-size:14px; color:#374151; line-height:1.6;\">\n                ${theme.description}\n              </div>\n            </div>\n          `)\n          .join('')\n      }}\n    </div>\n\n    <h3 style=\"margin:0 0 12px 0; color:#111827; font-size:18px;\">✅ Priority Actions</h3>\n\n    <div style=\"margin-bottom:24px;\">\n      {{\n        ($json.priority_actions || [])\n          .map(action => `\n            <div style=\"border-left:4px solid #2563eb; background:#eff6ff; padding:16px; border-radius:8px; margin-bottom:12px;\">\n              <div style=\"font-size:14px; font-weight:bold; color:#111827; margin-bottom:6px;\">\n                ${action.team} — ${action.priority}\n              </div>\n              <div style=\"font-size:14px; color:#111827; line-height:1.6; margin-bottom:8px;\">\n                ${action.action}\n              </div>\n              <div style=\"font-size:13px; color:#4b5563; margin-bottom:6px;\">\n                <strong>Why:</strong> ${action.reason}\n              </div>\n              <div style=\"font-size:13px; color:#4b5563;\">\n                <strong>Product Areas:</strong> ${(action.product_areas || []).join(', ')}\n              </div>\n            </div>\n          `)\n          .join('')\n      }}\n    </div>\n\n    <h3 style=\"margin:0 0 12px 0; color:#111827; font-size:18px;\">📝 Leadership Notes</h3>\n\n    <div style=\"background:#f9fafb; border:1px solid #e5e7eb; border-radius:10px; padding:18px; margin-bottom:20px;\">\n      <ul style=\"margin:0; padding-left:20px; color:#374151; font-size:14px; line-height:1.8;\">\n        {{\n          ($json.leadership_notes || [])\n            .filter(note => note && note.trim() !== '')\n            .map(note => `<li>${note}</li>`)\n            .join('')\n        }}\n      </ul>\n    </div>\n\n    <p style=\"margin:0; font-size:12px; color:#9ca3af;\">\n      Generated automatically from grouped support issue analysis and recommended actions.\n    </p>\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        864
+      ],
+      "id": "7d8ee98b-6331-4097-9bc2-0524ba1eb55e",
+      "name": "Email Leadership Summary",
+      "webhookId": "1bc8483c-a3ee-4669-8053-31501f4d714a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Nn3HWWGahIyP6so3",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -16,
+        1088
+      ],
+      "id": "64c45242-5d83-4102-9ca8-4db7a34a8cd3",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const grouped = {};\n\nfor (const item of items) {\n  const area = item.json.product_area;\n\n  if (!grouped[area]) {\n    grouped[area] = [];\n  }\n\n  grouped[area].push(item.json);\n}\n\nreturn Object.entries(grouped).map(([product_area, tickets]) => {\n  return {\n    json: {\n      product_area,\n      tickets\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -208,
+        1088
+      ],
+      "id": "c5445d2b-0c38-497a-981c-f34ca7db2710",
+      "name": "Group by Product Area"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dd9765fd-ab5b-4ca1-9dfc-11edf831f083",
+              "name": "product_area",
+              "value": "={{ $json.product_area }}",
+              "type": "string"
+            },
+            {
+              "id": "c87ecd61-eafe-4f40-827d-f7aa45bdb694",
+              "name": "summary",
+              "value": "={{ $json.summary }}",
+              "type": "string"
+            },
+            {
+              "id": "adc24637-0219-470a-8354-d9e114404d8f",
+              "name": "actions",
+              "value": "={{ $json.actions }}",
+              "type": "array"
+            }
+          ]
+        },
+        "includeOtherFields": "=",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        688,
+        1104
+      ],
+      "id": "304140df-e8f0-448c-a91b-3c64c953f87e",
+      "name": "Normalize Data"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an expert Support Operations analyst.\n\nYour job is to analyze support tickets for a single product area and identify:\n\n1. The most common root causes\n2. The patterns driving those issues\n3. Clear, actionable tasks that can be assigned to specific teams\n\nYou MUST return valid JSON only. Do not include any explanation, markdown, or text outside of JSON.\n\nFollow this exact structure:\n\n{\n  \"product_area\": string,\n  \"summary\": string,\n  \"root_causes\": [\n    {\n      \"name\": string,\n      \"description\": string,\n      \"ticket_count\": number,\n      \"examples\": [string]\n    }\n  ],\n  \"actions\": [\n    {\n      \"team\": string,\n      \"action\": string,\n      \"priority\": \"High\" | \"Medium\" | \"Low\",\n      \"reason\": string\n    }\n  ]\n}\n\nRules:\n- \"team\" must be one of:\n  [\"Engineering\", \"Monitor\", \"Automation\", \"Billing\", \"Knowledge Base\"]\n\n- Provide 2–4 root causes max\n- Provide 2–5 actions max\n- Actions must be specific, assignable tasks (not vague suggestions)\n- Prioritize actions based on impact to users and frequency of issues\n- Ensure actions clearly map to a responsible team\n\nDo not return empty arrays. If unsure, make a reasonable assumption.\nReturn only JSON."
+            },
+            {
+              "content": "=Analyze the following support tickets for the product area:\n\nProduct Area: {{$json.product_area}}\n\nTickets:\n{{$json.tickets}}\n\nInstructions:\n- Identify the most common recurring issues\n- Group them into root causes\n- Estimate how many tickets relate to each root cause\n- Provide examples of ticket IDs or summaries if available\n- Recommend specific actions that can be assigned to teams\n\nFocus on actionable insights, not generic observations.\nReturn the result in the required JSON format."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        1104
+      ],
+      "id": "9ac36f50-d545-4043-ba4e-61f73724f076",
+      "name": "Find RCA/Recommendations & Team Actions",
+      "credentials": {
+        "openAiApi": {
+          "id": "D3Bq5fVbo9iaERbW",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (const item of $input.all()) {\n  const productArea = item.json.product_area ?? null;\n  const summary = item.json.summary ?? null;\n  const actions = Array.isArray(item.json.actions) ? item.json.actions : [];\n\n  for (const actionItem of actions) {\n    output.push({\n      json: {\n        product_area: productArea,\n        summary: summary,\n        team: actionItem.team ?? null,\n        action: actionItem.action ?? null,\n        priority: actionItem.priority ?? \"Medium\",\n        reason: actionItem.reason ?? null\n      }\n    });\n  }\n}\n\nreturn output;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        1104
+      ],
+      "id": "616a48d6-b0c2-446d-b72b-53a071c08756",
+      "name": "Split Actions into Task Items"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an executive support operations analyst preparing a concise leadership summary.\n\nYour job is to review support issue summaries and recommended actions across multiple product areas, then produce a leadership-ready summary that highlights the most important trends, risks, and recommended next steps.\n\nReturn valid JSON only. Do not include markdown, commentary, or any text outside of JSON.\n\nUse this exact structure:\n\n{\n  \"executive_summary\": string,\n  \"top_themes\": [\n    {\n      \"theme\": string,\n      \"description\": string,\n      \"priority\": \"High\" | \"Medium\" | \"Low\"\n    }\n  ],\n  \"priority_actions\": [\n    {\n      \"team\": string,\n      \"action\": string,\n      \"priority\": \"High\" | \"Medium\" | \"Low\",\n      \"reason\": string,\n      \"product_areas\": [string]\n    }\n  ],\n  \"leadership_notes\": [\n    string\n  ]\n}\n\nRules:\n- Focus on recurring patterns across product areas, not isolated ticket details\n- Summarize in business language suitable for leadership review\n- Keep the executive_summary to 3-5 sentences\n- Provide 2-4 top themes\n- Provide 3-5 priority actions\n- \"team\" must be one of:\n  [\"Engineering\", \"Monitor\", \"Automation\", \"Billing\", \"Knowledge Base\"]\n- Deduplicate similar actions where possible\n- product_areas should list all impacted product areas relevant to that action\n- leadership_notes should be short, decision-useful takeaways for leaders\n\nReturn only JSON."
+            },
+            {
+              "content": "You are an executive support operations analyst preparing a concise leadership summary.\n\nYour job is to review support issue summaries and recommended actions across multiple product areas, then produce a leadership-ready summary that highlights the most important trends, risks, and recommended next steps.\n\nReturn valid JSON only. Do not include markdown, commentary, or any text outside of JSON.\n\nUse this exact structure:\n\n{\n  \"executive_summary\": string,\n  \"top_themes\": [\n    {\n      \"theme\": string,\n      \"description\": string,\n      \"priority\": \"High\" | \"Medium\" | \"Low\"\n    }\n  ],\n  \"priority_actions\": [\n    {\n      \"team\": string,\n      \"action\": string,\n      \"priority\": \"High\" | \"Medium\" | \"Low\",\n      \"reason\": string,\n      \"product_areas\": [string]\n    }\n  ],\n  \"leadership_notes\": [\n    string\n  ]\n}\n\nRules:\n- Focus on recurring patterns across product areas, not isolated ticket details\n- Summarize in business language suitable for leadership review\n- Keep the executive_summary to 3-5 sentences\n- Provide 2-4 top themes\n- Provide 3-5 priority actions\n- \"team\" must be one of:\n  [\"Engineering\", \"Monitor\", \"Automation\", \"Billing\", \"Knowledge Base\"]\n- Deduplicate similar actions where possible\n- product_areas should list all impacted product areas relevant to that action\n- leadership_notes should be short, decision-useful takeaways for leaders\n\nReturn only JSON."
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        864
+      ],
+      "id": "1c734381-a3e3-4843-a5ca-979c3195bc77",
+      "name": "Build Leadership Summary",
+      "credentials": {
+        "openAiApi": {
+          "id": "D3Bq5fVbo9iaERbW",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  const raw = item.json?.output?.[0]?.content?.[0]?.text;\n\n  if (!raw) {\n    throw new Error(\n      \"No output[0].content[0].text field found from model output\"\n    );\n  }\n\n  let cleaned = raw.trim();\n\n  cleaned = cleaned\n    .replace(/^```json\\s*/, '')\n    .replace(/^```\\s*/, '')\n    .replace(/\\s*```$/, '')\n    .trim();\n\n  try {\n    const parsed = JSON.parse(cleaned);\n\n    return {\n      json: parsed\n    };\n  } catch (err) {\n    throw new Error(\n      \"JSON parsing failed: \" + err.message + \"\\n\\nRaw output:\\n\" + cleaned\n    );\n  }\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        528,
+        1104
+      ],
+      "id": "8b8396b3-aafb-4b40-bd34-247149126364",
+      "name": "Parse Summary and Recommendations"
+    },
+    {
+      "parameters": {
+        "jsCode": "const summaries = $input.all().map(item => item.json);\n\nreturn [\n  {\n    json: {\n      product_area_summaries: summaries\n    }\n  }\n];;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        864
+      ],
+      "id": "d975053c-1929-4b98-bcb2-097270950d1f",
+      "name": "Compile Leadership Inputs"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => ({\n  json: {\n    product_area: item.json.product_area ?? null,\n    summary: item.json.summary ?? null,\n    team: item.json.team ?? null,\n    action: item.json.action ?? null,\n    priority: item.json.priority ?? null,\n    reason: item.json.reason ?? null,\n    task_status: \"generated\"\n  }\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        1616
+      ],
+      "id": "7d6b1f7f-96da-4a34-b2d9-ebb4b69a9e01",
+      "name": "Archive Generated Tasks"
+    },
+    {
+      "parameters": {
+        "jsCode": "const grouped = {};\n\nfor (const item of items) {\n  const data = item.json;\n  const productArea = data.product_area ?? \"Unknown\";\n\n  if (!grouped[productArea]) {\n    grouped[productArea] = {\n      product_area: productArea,\n      completed_tasks: [],\n      total_tasks: 0,\n      iteration_status: \"complete\"\n    };\n  }\n\n  grouped[productArea].completed_tasks.push({\n    team: data.team ?? null,\n    action: data.action ?? null,\n    priority: data.priority ?? null,\n    reason: data.reason ?? null,\n    task_status: data.task_status ?? \"completed\"\n  });\n\n  grouped[productArea].total_tasks += 1;\n}\n\nreturn Object.values(grouped).map(group => ({\n  json: group\n}));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1936,
+        1104
+      ],
+      "id": "edd8db60-df04-4322-84bb-796db5ae264b",
+      "name": "Regroup Generated Tasks by Product Area"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const rawTeam = String(item.json.team ?? '').trim().toLowerCase();\n\n  let route_key = 'unknown';\n\n  if (rawTeam === 'engineering') route_key = 'engineering';\n  else if (rawTeam === 'monitor') route_key = 'monitor';\n  else if (rawTeam === 'automation') route_key = 'automation';\n  else if (rawTeam === 'billing') route_key = 'billing';\n  else if (rawTeam === 'knowledge base') route_key = 'knowledge_base';\n\n  return {\n    json: {\n      ...item.json,\n      route_key\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        1104
+      ],
+      "id": "e60f5c12-d99d-4c2b-ba50-129802a9603d",
+      "name": "Normalize Route Key"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Pull in Sample Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull in Sample Data": {
+      "main": [
+        [
+          {
+            "node": "Modify the Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Modify the Payload": {
+      "main": [
+        [
+          {
+            "node": "Group by Product Area",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to Team": {
+      "main": [
+        [
+          {
+            "node": "Final Payload for Jira",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Support",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Automation Opps",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Finance Team Payload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create KB Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Payload for Jira": {
+      "main": [
+        []
+      ]
+    },
+    "Log Automation Opps": {
+      "main": [
+        []
+      ]
+    },
+    "Parse Response": {
+      "main": [
+        [
+          {
+            "node": "Normalize data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Support": {
+      "main": [
+        []
+      ]
+    },
+    "Normalize data": {
+      "main": [
+        [
+          {
+            "node": "Email Leadership Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Compile Leadership Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find RCA/Recommendations & Team Actions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Group by Product Area": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Data": {
+      "main": [
+        [
+          {
+            "node": "Split Actions into Task Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find RCA/Recommendations & Team Actions": {
+      "main": [
+        [
+          {
+            "node": "Parse Summary and Recommendations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finance Team Payload": {
+      "main": [
+        []
+      ]
+    },
+    "Create KB Task": {
+      "main": [
+        []
+      ]
+    },
+    "Split Actions into Task Items": {
+      "main": [
+        [
+          {
+            "node": "Archive Generated Tasks",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize Route Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Leadership Summary": {
+      "main": [
+        [
+          {
+            "node": "Parse Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Summary and Recommendations": {
+      "main": [
+        [
+          {
+            "node": "Normalize Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile Leadership Inputs": {
+      "main": [
+        [
+          {
+            "node": "Build Leadership Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive Generated Tasks": {
+      "main": [
+        [
+          {
+            "node": "Regroup Generated Tasks by Product Area",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regroup Generated Tasks by Product Area": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Route Key": {
+      "main": [
+        [
+          {
+            "node": "Route to Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e047db64-55f6-409c-8aaa-40eb3b20f2b2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c92027905a1e18f4de6a84dda63aebe0847ce19b98965b0a947a038cf40b6d42"
+  },
+  "id": "g42tnW8HjASxh2EO",
+  "tags": []
+}
