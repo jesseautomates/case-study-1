@@ -39,7 +39,7 @@ This system is built as a **layered operating model**:
 3. **Execution & Action**
 4. **Leadership Intelligence Output**
 
-![Architecture](architecture-flow.png)
+![Architecture](process-flow.png)
 
 ---
 
@@ -157,8 +157,8 @@ Aggregates outputs into:
 
 ## Example Outputs
 
-### Process Flow
-![Process Flow](process-flow.png)
+### Architecture
+![Process Flow](architecture-flow.png)
 
 ---
 
